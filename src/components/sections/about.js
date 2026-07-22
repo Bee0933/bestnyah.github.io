@@ -127,9 +127,9 @@ const About = () => {
 
   const skills = [
     'Programming Languages⋮ Python, Go, SQL',
-    'Developer Tools⋮ Git, GitHub, Pytest, SQLFluff, YAML, Bash, VSCode, Wiz',
+    'Developer Tools⋮ Git, GitHub, Pytest, SQLFluff, pydantic, YAML, Bash, VSCode, Wiz',
     'Data Infra/DevOps⋮ AWS, GCP, Digital Ocean, OVH Cloud, Terraform, Ansible, GitHub Actions, Jenkins, Docker, Helm, Kubernetes, Prometheus, Loki, Grafana',
-    'Data Processing⋮ Apache Spark, Apache Kafka, SNS, SQS, Debezium, Pandas, Athena',
+    'Data Processing⋮ Apache Spark, Apache Kafka, SNS, SQS, Debezium, Pandas, Athena, openpyxl, BeautifulSoup',
     'ETL/ELT Tools⋮ Prefect, Apache Airflow, Glue, EMR, Lambda, Step Functions, Fivetran, dltHub',
     'DB/Datastore/Warehouse: Postgres, MongoDB, Redis, S3, Minio, Snowflake, BigQuery, Apache Iceberg',
     'Data Modeling & Transformation⋮ DBT, Dimensional Modeling, ERD Modeling, Data Warehouse Design, Tableau, Looker',
