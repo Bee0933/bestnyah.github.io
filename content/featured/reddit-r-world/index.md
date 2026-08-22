@@ -1,5 +1,5 @@
 ---
-date: '3'
+date: '4'
 title: 'Reddit Worldnews Pipeline'
 cover: './reddit.png'
 github: 'https://github.com/Bee0933/reddit-r-news-pipeline'

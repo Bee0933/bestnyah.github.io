@@ -1,5 +1,5 @@
 ---
-date: '2'
+date: '3'
 title: 'Synthea Hospital Analytics'
 cover: './sythea-hospital.png'
 github: 'https://github.com/Bee0933/synthea-hospital-analytics'

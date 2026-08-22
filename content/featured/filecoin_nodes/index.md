@@ -1,5 +1,5 @@
 ---
-date: '5'
+date: '6'
 title: 'Filecoin Nodes Infrastructure'
 cover: './filecoin.png'
 github: 'https://github.com/Bee0933/filecoin-nodes'
