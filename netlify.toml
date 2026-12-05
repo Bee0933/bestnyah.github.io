@@ -1,6 +1,16 @@
 # The site now lives at https://bestnyah.dev (Cloudflare Pages).
-# Netlify still builds this repo, so this sends every old nyah.netlify.app link
+# Netlify still builds this repo, so these rules send every old nyah.netlify.app link
 # to the same page on the new address. Cloudflare Pages ignores this file.
+
+# Past visitors' browsers kept an offline copy of the old site. When they check
+# /sw.js for an update, give them sw-retire.js, which clears that copy so the
+# redirect below can take over. Must stay above the catch-all rule.
+[[redirects]]
+  from = "/sw.js"
+  to = "/sw-retire.js"
+  status = 200
+  force = true
+
 [[redirects]]
   from = "/*"
   to = "https://bestnyah.dev/:splat"
