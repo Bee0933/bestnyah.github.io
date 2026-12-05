@@ -2,8 +2,10 @@ import React from 'react';
 import PropTypes from 'prop-types';
 import {
   IconAppStore,
+  IconArrow,
   IconBookmark,
   IconCodepen,
+  IconDoc,
   IconExternal,
   IconFolder,
   IconFork,
@@ -12,6 +14,8 @@ import {
   IconLinkedin,
   IconLoader,
   IconLogo,
+  IconMail,
+  IconMedium,
   IconPlayStore,
   IconStar,
   IconTwitter,
@@ -21,10 +25,14 @@ const Icon = ({ name }) => {
   switch (name) {
     case 'AppStore':
       return <IconAppStore />;
+    case 'Arrow':
+      return <IconArrow />;
     case 'Bookmark':
       return <IconBookmark />;
     case 'Codepen':
       return <IconCodepen />;
+    case 'Doc':
+      return <IconDoc />;
     case 'External':
       return <IconExternal />;
     case 'Folder':
@@ -41,6 +49,10 @@ const Icon = ({ name }) => {
       return <IconLoader />;
     case 'Logo':
       return <IconLogo />;
+    case 'Mail':
+      return <IconMail />;
+    case 'Medium':
+      return <IconMedium />;
     case 'PlayStore':
       return <IconPlayStore />;
     case 'Star':

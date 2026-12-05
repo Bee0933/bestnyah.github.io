@@ -11,7 +11,7 @@ tech:
   - Docker
   - Prometheus
   - Grafana
-  - Github Actions
+  - GitHub Actions
   - Nginx
   - Slack
 cta: 'https://github.com/Bee0933/filecoin-nodes'

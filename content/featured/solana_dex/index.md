@@ -6,7 +6,7 @@ github: 'https://github.com/Bee0933/solana-dex-analytics'
 external: '#'
 tech:
   - Python
-  - sql
+  - SQL
   - dbt
   - BigQuery
   - Google Cloud Platform

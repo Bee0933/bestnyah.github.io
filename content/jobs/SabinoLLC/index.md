@@ -7,14 +7,8 @@ range: 'May 2024 – Apr 2025'
 url: ''
 ---
 
-- Designed automated ETL pipelines using AWS Glue, Python, and dbt with Glue Crawlers for schema discovery
-  across 15+ data sources, reducing processing time by 60% and orchestrating transformations into Snowflake.
-- Built monitoring infrastructure with Prometheus, Grafana, and Loki for data pipelines, achieving 99.8% uptime
-  across distributed systems.
-- Engineered containerized data platform on AWS and OVH bare metal infrastructure using Docker, scaling data
-  processing capacity with 40% cost optimization through efficient resource management.
-- Managed mission-critical data infrastructure across Linux environments with CI/CD automation, maintaining 90%
-  system availability and reducing deployment time from hours to minutes.
-- Implemented proactive data observability solutions with custom Python monitoring frameworks, building multiple
-  Grafana dashboards to track key metrics and integrating Slack alerts, decreasing mean time to resolution (MTTR)
-  for data incidents by 75%
+- Reduced processing time by 60% with automated ETL pipelines in AWS Glue, Python, and dbt that load 15+ sources into Snowflake, using Glue Crawlers for schema discovery.
+- Held 99.8% uptime across distributed data systems with pipeline monitoring on Prometheus, Grafana, and Loki.
+- Lowered mean time to resolution (MTTR) for data incidents by 75% with a custom Python monitoring framework, Grafana dashboards, and Slack alerts.
+- Achieved 40% cost savings while scaling processing capacity by running the data platform in Docker on AWS and OVH bare metal.
+- Shortened deployments from hours to minutes with CI/CD automation across Linux environments.

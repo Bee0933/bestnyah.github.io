@@ -8,7 +8,7 @@ tech:
   - Python
   - SQL
   - Terraform
-  - DBT
+  - dbt
   - AWS (ECS Fargate, S3, Redshift)
   - Prefect
   - Slack

@@ -1,306 +1,217 @@
-import React, { useEffect, useRef } from 'react';
+import React, { useState, useEffect, useRef } from 'react';
 import { useStaticQuery, graphql } from 'gatsby';
 import { GatsbyImage, getImage } from 'gatsby-plugin-image';
 import styled from 'styled-components';
 import sr from '@utils/sr';
 import { srConfig } from '@config';
-import { Icon } from '@components/icons';
+import { KEY_CODES } from '@utils';
+import { IconArrow, IconGitHub } from '@components/icons';
 import { usePrefersReducedMotion } from '@hooks';
 
 const StyledProjectsGrid = styled.ul`
   ${({ theme }) => theme.mixins.resetList};
-
-  a {
-    position: relative;
-    z-index: 1;
-  }
 `;
 
 const StyledProject = styled.li`
-  position: relative;
-  display: grid;
-  grid-gap: 10px;
-  grid-template-columns: repeat(12, 1fr);
+  display: flex;
+  flex-wrap: wrap;
   align-items: center;
+  gap: 28px 52px;
+  margin-bottom: 96px;
 
-  @media (max-width: 768px) {
-    ${({ theme }) => theme.mixins.boxShadow};
+  &:nth-of-type(even) {
+    flex-direction: row-reverse;
   }
 
-  &:not(:last-of-type) {
-    margin-bottom: 100px;
-
-    @media (max-width: 768px) {
-      margin-bottom: 70px;
-    }
-
-    @media (max-width: 480px) {
-      margin-bottom: 30px;
-    }
+  &:last-of-type {
+    margin-bottom: 0;
   }
 
-  &:nth-of-type(odd) {
-    .project-content {
-      grid-column: 7 / -1;
-      text-align: right;
+  @media (max-width: 640px) {
+    gap: 18px;
+    margin-bottom: 64px;
+  }
 
-      @media (max-width: 1080px) {
-        grid-column: 5 / -1;
-      }
-      @media (max-width: 768px) {
-        grid-column: 1 / -1;
-        padding: 40px 40px 30px;
-        text-align: left;
-      }
-      @media (max-width: 480px) {
-        padding: 25px 25px 20px;
+  .project-image {
+    flex: 1.3 1 480px;
+    min-width: 0;
+    display: block;
+    border: 1px solid var(--line);
+    border-radius: var(--img-r);
+    cursor: zoom-in;
+
+    &:after {
+      opacity: 0.55;
+    }
+
+    .img {
+      display: block;
+      aspect-ratio: 16 / 10;
+      background: #fff;
+    }
+
+    .img img {
+      padding: 14px;
+      object-fit: contain !important;
+
+      @media (max-width: 640px) {
+        padding: 8px;
       }
     }
-    .project-tech-list {
-      justify-content: flex-end;
 
-      @media (max-width: 768px) {
-        justify-content: flex-start;
-      }
-
-      li {
-        margin: 0 0 5px 20px;
-
-        @media (max-width: 768px) {
-          margin: 0 10px 5px 0;
-        }
-      }
+    &:hover:after,
+    &:focus-within:after {
+      opacity: 0;
     }
-    .project-links {
-      justify-content: flex-end;
-      margin-left: 0;
-      margin-right: -10px;
 
-      @media (max-width: 768px) {
-        justify-content: flex-start;
-        margin-left: -10px;
-        margin-right: 0;
-      }
-    }
-    .project-image {
-      grid-column: 1 / 8;
-
-      @media (max-width: 768px) {
-        grid-column: 1 / -1;
+    @media (hover: none) {
+      &:after {
+        opacity: 0;
       }
     }
   }
 
   .project-content {
-    position: relative;
-    grid-column: 1 / 7;
-    grid-row: 1 / -1;
-
-    @media (max-width: 1080px) {
-      grid-column: 1 / 9;
-    }
-
-    @media (max-width: 768px) {
-      display: flex;
-      flex-direction: column;
-      justify-content: center;
-      height: 100%;
-      grid-column: 1 / -1;
-      padding: 40px 40px 30px;
-      z-index: 5;
-    }
-
-    @media (max-width: 480px) {
-      padding: 30px 25px 20px;
-    }
+    flex: 1 1 360px;
+    min-width: 0;
   }
 
   .project-overline {
-    margin: 10px 0;
-    color: var(--green);
+    margin: 0;
+    color: var(--accent);
     font-family: var(--font-mono);
-    font-size: var(--fz-xs);
-    font-weight: 400;
+    font-size: 12.5px;
   }
 
   .project-title {
-    color: var(--lightest-slate);
-    font-size: clamp(24px, 5vw, 28px);
+    margin: 8px 0 18px;
+    font-size: 24px;
+    line-height: 1.2;
+    letter-spacing: -0.03em;
 
-    @media (min-width: 768px) {
-      margin: 0 0 20px;
-    }
-
-    @media (max-width: 768px) {
-      color: var(--white);
-
-      a {
-        position: static;
-
-        &:before {
-          content: '';
-          display: block;
-          position: absolute;
-          z-index: 0;
-          width: 100%;
-          height: 100%;
-          top: 0;
-          left: 0;
-        }
-      }
+    @media (max-width: 640px) {
+      margin: 6px 0 14px;
+      font-size: 22px;
     }
   }
 
   .project-description {
-    ${({ theme }) => theme.mixins.boxShadow};
-    position: relative;
-    z-index: 2;
-    padding: 25px;
-    border-radius: var(--border-radius);
-    background-color: var(--light-navy);
-    color: var(--light-slate);
-    font-size: var(--fz-lg);
-    text-align: left;
+    padding: 22px 24px;
+    border: 1px solid var(--soft);
+    border-radius: var(--card-r);
+    background: var(--soft);
+    color: #34443b;
+    font-size: 14.5px;
+    line-height: 1.7;
 
-    @media (max-width: 768px) {
-      padding: 20px 0;
-      background-color: transparent;
-      box-shadow: none;
-
-      &:hover {
-        box-shadow: none;
-      }
+    @media (max-width: 640px) {
+      padding: 16px 18px;
+      font-size: 14px;
     }
 
+    p {
+      margin: 0;
+    }
+    p + p {
+      margin-top: 10px;
+    }
+    br {
+      display: none;
+    }
     a {
       ${({ theme }) => theme.mixins.inlineLink};
-    }
-
-    strong {
-      color: var(--white);
-      font-weight: normal;
     }
   }
 
   .project-tech-list {
     display: flex;
     flex-wrap: wrap;
-    position: relative;
-    z-index: 2;
-    margin: 25px 0 10px;
+    gap: 8px 16px;
+    margin: 18px 0 0;
     padding: 0;
     list-style: none;
+    color: var(--muted);
+    font-family: var(--font-mono);
+    font-size: 12.5px;
 
-    li {
-      margin: 0 20px 5px 0;
-      color: var(--light-slate);
-      font-family: var(--font-mono);
-      font-size: var(--fz-xs);
-      white-space: nowrap;
-    }
-
-    @media (max-width: 768px) {
-      margin: 10px 0;
-
-      li {
-        margin: 0 10px 5px 0;
-        color: var(--lightest-slate);
-      }
+    @media (max-width: 640px) {
+      gap: 6px 14px;
+      font-size: 12px;
     }
   }
 
   .project-links {
     display: flex;
     align-items: center;
-    position: relative;
-    margin-top: 10px;
-    margin-left: -10px;
-    color: var(--lightest-slate);
+    gap: 10px;
+    margin-top: 18px;
+  }
 
-    a {
-      ${({ theme }) => theme.mixins.flexCenter};
-      padding: 10px;
+  .learn-more {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    height: 40px;
+    padding: 0 16px;
+    border: 1px solid var(--accent);
+    border-radius: var(--btn-r);
+    color: var(--accent);
+    font-family: var(--font-mono);
+    font-size: var(--fz-xs);
+    font-weight: 500;
 
-      &.external {
-        svg {
-          width: 22px;
-          height: 22px;
-          margin-top: -4px;
-        }
-      }
-
-      svg {
-        width: 20px;
-        height: 20px;
-      }
+    svg {
+      width: 16px;
+      height: 16px;
+      transition: transform 0.2s;
     }
 
-    .cta {
-      ${({ theme }) => theme.mixins.smallButton};
-      margin: 10px;
+    &:hover,
+    &:focus-visible {
+      background: var(--soft);
+
+      svg {
+        transform: translateX(3px);
+      }
     }
   }
 
-  .project-image {
-    ${({ theme }) => theme.mixins.boxShadow};
-    grid-column: 6 / -1;
-    grid-row: 1 / -1;
-    position: relative;
-    z-index: 1;
+  .icon-link {
+    ${({ theme }) => theme.mixins.iconButton};
+  }
+`;
 
-    @media (max-width: 768px) {
-      grid-column: 1 / -1;
-      height: 100%;
-      opacity: 0.25;
-    }
+const StyledLightbox = styled.div`
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 4vh 4vw;
+  background: rgba(20, 20, 18, 0.82);
+  cursor: zoom-out;
 
-    a {
-      width: 100%;
-      height: 100%;
-      background-color: var(--green);
-      border-radius: var(--border-radius);
-      vertical-align: middle;
+  @media (max-width: 640px) {
+    padding: 12px;
+  }
 
-      &:hover,
-      &:focus {
-        background: transparent;
-        outline: 0;
+  img {
+    width: auto;
+    max-width: 100%;
+    max-height: 100%;
+    border-radius: 10px;
+    background: #fff;
+  }
 
-        &:before,
-        .img {
-          background: transparent;
-          filter: none;
-        }
-      }
-
-      &:before {
-        content: '';
-        position: absolute;
-        width: 100%;
-        height: 100%;
-        top: 0;
-        left: 0;
-        right: 0;
-        bottom: 0;
-        z-index: 3;
-        transition: var(--transition);
-        background-color: var(--navy);
-        mix-blend-mode: screen;
-      }
-    }
-
-    .img {
-      border-radius: var(--border-radius);
-      mix-blend-mode: multiply;
-      filter: grayscale(100%) contrast(1) brightness(90%);
-
-      @media (max-width: 768px) {
-        object-fit: cover;
-        width: auto;
-        height: 100%;
-        filter: grayscale(100%) contrast(1) brightness(50%);
-      }
-    }
+  span {
+    position: absolute;
+    top: 18px;
+    right: 24px;
+    color: #fff;
+    font-size: 12.5px;
+    font-weight: 500;
+    opacity: 0.8;
   }
 `;
 
@@ -316,8 +227,9 @@ const Featured = () => {
             frontmatter {
               title
               cover {
+                publicURL
                 childImageSharp {
-                  gatsbyImageData(width: 700, placeholder: BLURRED, formats: [AUTO, WEBP, AVIF])
+                  gatsbyImageData(width: 1100, placeholder: BLURRED, formats: [AUTO, WEBP, AVIF])
                 }
               }
               tech
@@ -333,6 +245,7 @@ const Featured = () => {
   `);
 
   const featuredProjects = data.featured.edges.filter(({ node }) => node);
+  const [zoom, setZoom] = useState(null);
   const revealTitle = useRef(null);
   const revealProjects = useRef([]);
   const prefersReducedMotion = usePrefersReducedMotion();
@@ -346,71 +259,98 @@ const Featured = () => {
     revealProjects.current.forEach((ref, i) => sr.reveal(ref, srConfig(i * 100)));
   }, []);
 
+  useEffect(() => {
+    if (!zoom) {
+      return;
+    }
+    const onKeyDown = e => {
+      if (e.key === KEY_CODES.ESCAPE || e.key === KEY_CODES.ESCAPE_IE11) {
+        setZoom(null);
+      }
+    };
+    document.addEventListener('keydown', onKeyDown);
+    return () => document.removeEventListener('keydown', onKeyDown);
+  }, [zoom]);
+
   return (
     <section id="projects">
       <h2 className="numbered-heading" ref={revealTitle}>
-        Some Things I’ve Built
+        Some things I’ve built
       </h2>
 
       <StyledProjectsGrid>
         {featuredProjects &&
           featuredProjects.map(({ node }, i) => {
             const { frontmatter, html } = node;
-            const { external, title, tech, github, cover, cta } = frontmatter;
+            const { title, tech, github, cover, cta } = frontmatter;
             const image = getImage(cover);
+            const full = cover && cover.publicURL;
+            const learnMore = cta || github;
 
             return (
               <StyledProject key={i} ref={el => (revealProjects.current[i] = el)}>
+                <a
+                  className="project-image tint"
+                  href={full}
+                  aria-label={`Enlarge the ${title} diagram`}
+                  onClick={e => {
+                    e.preventDefault();
+                    setZoom({ src: full, alt: `${title} architecture diagram` });
+                  }}
+                >
+                  <GatsbyImage
+                    image={image}
+                    alt={`${title} architecture diagram`}
+                    className="img"
+                    objectFit="contain"
+                  />
+                </a>
+
                 <div className="project-content">
-                  <div>
-                    <p className="project-overline">Featured Project</p>
+                  <p className="project-overline">Featured project</p>
 
-                    <h3 className="project-title">
-                      <a href={external}>{title}</a>
-                    </h3>
+                  <h3 className="project-title">{title}</h3>
 
-                    <div
-                      className="project-description"
-                      dangerouslySetInnerHTML={{ __html: html }}
-                    />
+                  <div className="project-description" dangerouslySetInnerHTML={{ __html: html }} />
 
-                    {tech.length && (
-                      <ul className="project-tech-list">
-                        {tech.map((tech, i) => (
-                          <li key={i}>{tech}</li>
-                        ))}
-                      </ul>
+                  {tech && tech.length > 0 && (
+                    <ul className="project-tech-list">
+                      {tech.map((t, j) => (
+                        <li key={j}>{t}</li>
+                      ))}
+                    </ul>
+                  )}
+
+                  <div className="project-links">
+                    {learnMore && (
+                      <a className="learn-more" href={learnMore}>
+                        Learn more
+                        <IconArrow />
+                      </a>
                     )}
-
-                    <div className="project-links">
-                      {cta && (
-                        <a href={cta} aria-label="Course Link" className="cta">
-                          Learn More
-                        </a>
-                      )}
-                      {github && (
-                        <a href={github} aria-label="GitHub Link">
-                          <Icon name="GitHub" />
-                        </a>
-                      )}
-                      {external && !cta && (
-                        <a href={external} aria-label="External Link" className="external">
-                          <Icon name="External" />
-                        </a>
-                      )}
-                    </div>
+                    {github && (
+                      <a
+                        className="icon-link"
+                        href={github}
+                        aria-label="View on GitHub"
+                        title="View on GitHub"
+                      >
+                        <IconGitHub />
+                      </a>
+                    )}
                   </div>
-                </div>
-
-                <div className="project-image">
-                  <a href={external ? external : github ? github : '#'}>
-                    <GatsbyImage image={image} alt={title} className="img" />
-                  </a>
                 </div>
               </StyledProject>
             );
           })}
       </StyledProjectsGrid>
+
+      {zoom && (
+        <StyledLightbox role="dialog" aria-label="Enlarged diagram" onClick={() => setZoom(null)}>
+          <span>Esc or click to close</span>
+          <img src={zoom.src} alt={zoom.alt} />
+        </StyledLightbox>
+      )}
     </section>
   );
 };

@@ -10,7 +10,7 @@ tech:
   - Docker
   - GitHub Actions
   - Airbyte
-  - Minio
+  - MinIO
   - DuckDB
   - PostgreSQL
   - Terraform

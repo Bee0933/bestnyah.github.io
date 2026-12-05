@@ -1,26 +1,48 @@
 import { css } from 'styled-components';
 
+// Outlined button (used by older pages such as the 404 and the blog)
 const button = css`
-  color: var(--green);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  height: 44px;
+  padding: 0 20px;
+  color: var(--ink);
   background-color: transparent;
-  border: 1px solid var(--green);
-  border-radius: var(--border-radius);
-  font-size: var(--fz-xs);
-  font-family: var(--font-mono);
+  border: 1px solid var(--line-strong);
+  border-radius: var(--btn-r);
+  font-family: var(--font-sans);
+  font-size: var(--fz-sm);
+  font-weight: 600;
   line-height: 1;
   text-decoration: none;
   cursor: pointer;
   transition: var(--transition);
-  padding: 1.25rem 1.75rem;
 
   &:hover,
-  &:focus,
-  &:active {
-    background-color: var(--green-tint);
+  &:focus-visible {
+    color: var(--accent);
+    border-color: var(--accent);
+    transform: translateY(-1px);
     outline: none;
   }
   &:after {
     display: none !important;
+  }
+`;
+
+// Solid dark green button
+const bigButton = css`
+  ${button};
+  color: var(--btn-ink);
+  background-color: var(--btn-bg);
+  border-color: var(--btn-bg);
+
+  &:hover,
+  &:focus-visible {
+    color: var(--btn-ink);
+    border-color: var(--btn-bg);
   }
 `;
 
@@ -47,99 +69,71 @@ const mixins = {
     &:hover,
     &:active,
     &:focus {
-      color: var(--green);
+      color: var(--accent);
       outline: 0;
     }
   `,
 
   inlineLink: css`
-    display: inline-block;
+    display: inline;
     text-decoration: none;
-    text-decoration-skip-ink: auto;
-    position: relative;
+    color: var(--accent);
+    border-bottom: 1px solid rgba(47, 107, 79, 0.4);
     transition: var(--transition);
-    color: var(--green);
     &:hover,
     &:focus,
     &:active {
-      color: var(--green);
+      color: var(--accent);
+      border-bottom-color: var(--accent);
       outline: 0;
-      &:after {
-        width: 100%;
-      }
-      & > * {
-        color: var(--green) !important;
-        transition: var(--transition);
-      }
-    }
-    &:after {
-      content: '';
-      display: block;
-      width: 0;
-      height: 1px;
-      position: relative;
-      bottom: 0.37em;
-      background-color: var(--green);
-      transition: var(--transition);
-      opacity: 0.5;
     }
   `,
 
   button,
 
+  ghostButton: button,
+
   smallButton: css`
-    color: var(--green);
-    background-color: transparent;
-    border: 1px solid var(--green);
-    border-radius: var(--border-radius);
-    padding: 0.75rem 1rem;
+    ${button};
+    height: 36px;
+    padding: 0 15px;
     font-size: var(--fz-xs);
-    font-family: var(--font-mono);
-    line-height: 1;
-    text-decoration: none;
-    cursor: pointer;
-    transition: var(--transition);
-    &:hover,
-    &:focus,
-    &:active {
-      background-color: var(--green-tint);
-      outline: none;
-    }
-    &:after {
-      display: none !important;
-    }
   `,
 
-  bigButton: css`
-    color: var(--green);
-    background-color: transparent;
-    border: 1px solid var(--green);
-    border-radius: var(--border-radius);
-    padding: 1.25rem 1.75rem;
-    font-size: var(--fz-sm);
-    font-family: var(--font-mono);
-    line-height: 1;
-    text-decoration: none;
-    cursor: pointer;
-    transition: var(--transition);
-    &:hover,
-    &:focus,
-    &:active {
-      background-color: var(--green-tint);
-      outline: none;
+  bigButton,
+
+  // Round icon button (GitHub, LinkedIn, Medium, email)
+  iconButton: css`
+    display: inline-grid;
+    place-items: center;
+    width: 40px;
+    height: 40px;
+    border-radius: 999px;
+    border: 1px solid var(--line-strong);
+    background: var(--surface);
+    color: var(--muted);
+    transition: color 0.2s, border-color 0.2s, transform 0.2s;
+
+    svg {
+      width: 18px;
+      height: 18px;
     }
-    &:after {
-      display: none !important;
+
+    &:hover,
+    &:focus-visible {
+      color: var(--accent);
+      border-color: var(--accent);
+      transform: translateY(-2px);
     }
   `,
 
   boxShadow: css`
-    box-shadow: 0 10px 30px -15px var(--navy-shadow);
+    box-shadow: 0 10px 30px -18px var(--navy-shadow);
     transition: var(--transition);
 
     &:hover,
     &:focus {
-      box-shadow: 0 20px 30px -15px var(--navy-shadow);
+      box-shadow: 0 18px 30px -18px var(--navy-shadow);
     }
   `,
 
@@ -147,16 +141,16 @@ const mixins = {
     padding: 0;
     margin: 0;
     list-style: none;
-    font-size: var(--fz-lg);
+    font-size: var(--fz-md);
     li {
       position: relative;
-      padding-left: 30px;
-      margin-bottom: 10px;
+      padding-left: 22px;
+      margin-bottom: 12px;
       &:before {
         content: '▹';
         position: absolute;
         left: 0;
-        color: var(--green);
+        color: var(--accent);
       }
     }
   `,

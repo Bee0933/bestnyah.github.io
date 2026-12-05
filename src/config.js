@@ -1,6 +1,8 @@
 module.exports = {
   email: 'bestnyah7@gmail.com',
 
+  medium: 'https://medium.com/@bestnyah7',
+
   socialMedia: [
     {
       name: 'GitHub',
@@ -11,13 +13,19 @@ module.exports = {
     //   url: 'https://www.instagram.com/bchiang7',
     // },
     {
-      name: 'Twitter',
-      url: 'https://twitter.com/Bee_Nyah_',
-    },
-    {
       name: 'Linkedin',
+      label: 'LinkedIn',
       url: 'https://www.linkedin.com/in/best-nyah-83961112a/',
     },
+    {
+      name: 'Medium',
+      label: 'Medium blog',
+      url: 'https://medium.com/@bestnyah7',
+    },
+    // {
+    //   name: 'Twitter',
+    //   url: 'https://twitter.com/Bee_Nyah_',
+    // },
     // {
     //   name: 'Codepen',
     //   url: 'https://codepen.io/bchiang7',
@@ -44,9 +52,9 @@ module.exports = {
   ],
 
   colors: {
-    green: '#64ffda',
-    navy: '#0a192f',
-    darkNavy: '#020c1b',
+    green: '#2F6B4F',
+    navy: '#F3F1EA',
+    darkNavy: '#1F3A2E',
   },
 
   srConfig: (delay = 200, viewFactor = 0.25) => ({

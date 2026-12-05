@@ -1,117 +1,140 @@
 import React, { useEffect, useRef } from 'react';
 import { StaticImage } from 'gatsby-plugin-image';
 import styled from 'styled-components';
-import { srConfig } from '@config';
+import { srConfig, medium } from '@config';
 import sr from '@utils/sr';
 import { usePrefersReducedMotion } from '@hooks';
 
 const StyledAboutSection = styled.section`
-  max-width: 900px;
-
   .inner {
-    display: grid;
-    grid-template-columns: 3fr 2fr;
-    grid-gap: 50px;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-start;
+    gap: 40px 64px;
 
-    @media (max-width: 768px) {
-      display: block;
+    @media (max-width: 640px) {
+      gap: 28px;
     }
   }
 `;
+
 const StyledText = styled.div`
+  flex: 3 1 480px;
+  min-width: 0;
+
+  p {
+    margin: 0 0 16px;
+    color: var(--muted);
+  }
+
   ul.skills-list {
     display: grid;
-    grid-template-columns: repeat(2, minmax(200px, 200px));
-    grid-gap: 0 10px;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 250px), 1fr));
+    gap: 16px 32px;
+    margin: 22px 0 0;
     padding: 0;
-    margin: 20px 0 0 0;
-    overflow: hidden;
     list-style: none;
+
+    @media (max-width: 640px) {
+      grid-template-columns: 1fr;
+      gap: 14px;
+    }
 
     li {
       position: relative;
-      margin-bottom: 10px;
       padding-left: 20px;
-      font-family: var(--font-mono);
-      font-size: var(--fz-xs);
 
       &:before {
         content: '▹';
         position: absolute;
         left: 0;
-        color: var(--green);
-        font-size: var(--fz-sm);
-        line-height: 12px;
+        top: -1px;
+        color: var(--accent);
+        font-size: 14px;
       }
+    }
+
+    b {
+      display: block;
+      margin-bottom: 3px;
+      color: var(--ink);
+      font-family: var(--font-mono);
+      font-size: 12px;
+      font-weight: 500;
+      letter-spacing: 0.02em;
+    }
+
+    span {
+      display: block;
+      color: var(--muted);
+      font-size: 13.5px;
+      line-height: 1.55;
     }
   }
 `;
+
 const StyledPic = styled.div`
   position: relative;
+  flex: 1 1 240px;
   max-width: 300px;
+  margin: 0 14px 14px 0;
 
-  @media (max-width: 768px) {
-    margin: 50px auto 0;
-    width: 70%;
+  @media (max-width: 640px) {
+    max-width: 250px;
+    margin: 4px auto 14px;
+  }
+
+  /* offset outline behind the photo */
+  &:before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    transform: translate(14px, 14px);
+    border: 1.5px solid var(--accent);
+    border-radius: var(--img-r);
+    transition: transform 0.25s;
+  }
+
+  &:hover:before {
+    transform: translate(9px, 9px);
   }
 
   .wrapper {
-    ${({ theme }) => theme.mixins.boxShadow};
-    display: block;
     position: relative;
-    width: 100%;
-    border-radius: var(--border-radius);
-    background-color: var(--green);
+    z-index: 1;
+    border-radius: var(--img-r);
+    overflow: hidden;
+  }
 
-    &:hover,
-    &:focus {
-      outline: 0;
+  .img {
+    display: block;
+    aspect-ratio: 4 / 5;
 
-      &:after {
-        top: 15px;
-        left: 15px;
-      }
-
-      .img {
-        filter: none;
-        mix-blend-mode: normal;
-      }
-    }
-
-    .img {
-      position: relative;
-      border-radius: var(--border-radius);
-      mix-blend-mode: multiply;
-      filter: grayscale(100%) contrast(1);
-      transition: var(--transition);
-    }
-
-    &:before,
-    &:after {
-      content: '';
-      display: block;
-      position: absolute;
-      width: 100%;
-      height: 100%;
-      border-radius: var(--border-radius);
-      transition: var(--transition);
-    }
-
-    &:before {
-      top: 0;
-      left: 0;
-      background-color: var(--navy);
-      mix-blend-mode: screen;
-    }
-
-    &:after {
-      border: 2px solid var(--green);
-      top: 20px;
-      left: 20px;
-      z-index: -1;
+    img {
+      object-fit: cover;
     }
   }
 `;
+
+const skills = [
+  ['Languages', 'Python, SQL, Go, Bash'],
+  ['Orchestration', 'Apache Airflow, Prefect, dbt, AWS Glue, Airbyte, Fivetran, dltHub'],
+  [
+    'Streaming & Processing',
+    'Apache Spark, Apache Kafka, Debezium, AWS Lambda, SQS, SNS, EMR, Pandas',
+  ],
+  [
+    'Storage & Warehousing',
+    'Snowflake, BigQuery, Redshift, Apache Iceberg, S3, Athena, PostgreSQL',
+  ],
+  [
+    'Cloud & DevOps',
+    'AWS, Google Cloud (GCP), Terraform, Ansible, Docker, Kubernetes, Helm, GitHub Actions, Jenkins',
+  ],
+  ['Quality & Observability', 'Prometheus, Grafana, Loki, pydantic, Pytest, SQLFluff'],
+  ['Modeling & BI', 'Dimensional Modeling, Data Warehouse Design, Looker, Tableau'],
+  ['APIs & AI', 'FastAPI, LangChain, LangGraph, OpenAI API, Claude API'],
+];
 
 const About = () => {
   const revealContainer = useRef(null);
@@ -125,65 +148,64 @@ const About = () => {
     sr.reveal(revealContainer.current, srConfig());
   }, []);
 
-  const skills = [
-    'Programming Languages⋮ Python, Go, SQL',
-    'Developer Tools⋮ Git, GitHub, Pytest, SQLFluff, pydantic, YAML, Bash, VSCode, Wiz',
-    'Data Infra/DevOps⋮ AWS, GCP, Digital Ocean, OVH Cloud, Terraform, Ansible, GitHub Actions, Jenkins, Docker, Helm, Kubernetes, Prometheus, Loki, Grafana',
-    'Data Processing⋮ Apache Spark, Apache Kafka, SNS, SQS, Debezium, Pandas, Athena, openpyxl, BeautifulSoup',
-    'ETL/ELT Tools⋮ Prefect, Apache Airflow, Glue, EMR, Lambda, Step Functions, Fivetran, dltHub',
-    'DB/Datastore/Warehouse: Postgres, MongoDB, Redis, S3, Minio, Snowflake, BigQuery, Apache Iceberg',
-    'Data Modeling & Transformation⋮ DBT, Dimensional Modeling, ERD Modeling, Data Warehouse Design, Tableau, Looker',
-    'Software: Flask, FastAPI, RabbitMQ, Traefik, Nginx',
-    'ML/AI: LangChain, LangGraph, Mastra, Jupyter, Scikit-learn, Numpy, Keras, Tensorflow, JAX, Flax, OpenAI, NLTK, Librosa, SciPy',
-  ];
-
   return (
     <StyledAboutSection id="about" ref={revealContainer}>
-      <h2 className="numbered-heading">About Me</h2>
+      <h2 className="numbered-heading">About me</h2>
 
       <div className="inner">
         <StyledText>
           <div>
             <p>
-              I’m a Data &amp; Software Engineer specializing in production-grade data pipelines,
-              cloud-native platforms, data lakehouse architectures, and AI-powered agent systems
-              that turn raw data into real insights and intelligent decisions.
+              I’m a Data Engineer based in Lagos, Nigeria, working remotely with teams in the US and
+              worldwide. I build production data platforms on AWS and GCP: batch and streaming ETL,
+              lakehouse storage on Apache Iceberg, and the data quality checks and monitoring that
+              keep pipelines reliable.
             </p>
 
             <p>
-              Currently a Data Engineer at <a href="https://skywardops.com/">SkywardOps</a>, where I
-              design and deploy Apache Iceberg table infrastructure on AWS, architect near real-time
-              streaming pipelines, and build lakehouse solutions that reduce storage costs while
-              maintaining sub-minute data freshness for business-critical dashboards.
+              I’m currently a Data Engineer at <a href="https://skywardops.com/">SkywardOps</a>,
+              where I build event-driven pipelines that deliver sub-minute data freshness for
+              business-critical dashboards, run Apache Iceberg tables on AWS Glue Catalog, and pair
+              rule-based logic with LLM extraction where accuracy matters.
             </p>
 
             <p>
-              Across fulltime and freelance engagements, I’ve worked with teams across multiple
-              industries and geographies to deliver scalable data platforms, reliable pipelines, and
-              production-ready systems that drive real business outcomes.
+              Before that, at Sabino LLC, I reduced processing time by 60% across 15+ sources, held
+              99.8% uptime, and cut data incident resolution time by 75%. I have also delivered data
+              work for 15+ freelance clients and built extraction pipelines across 50+ sources at
+              Newswise.
             </p>
 
             <p>
-              My foundation in Computer Engineering grounds everything I build, from data modeling
-              and pipeline reliability to observability and cost-efficient architecture. Here are
-              some of the technologies I work with:
+              Beyond client work, I have guided MSc and PhD students in machine learning at the
+              University of Uyo, mentored intern teams, contributed to Prefect’s open-source
+              recipes, and I write{' '}
+              <a href={medium} target="_blank" rel="noreferrer">
+                technical articles
+              </a>
+              . Here are the tools I use most:
             </p>
           </div>
 
           <ul className="skills-list">
-            {skills && skills.map((skill, i) => <li key={i}>{skill}</li>)}
+            {skills.map(([group, tools]) => (
+              <li key={group}>
+                <b>{group}</b>
+                <span>{tools}</span>
+              </li>
+            ))}
           </ul>
         </StyledText>
 
         <StyledPic>
-          <div className="wrapper">
+          <div className="wrapper tint">
             <StaticImage
               className="img"
               src="../../images/me2.jpg"
-              width={500}
+              width={600}
               quality={95}
               formats={['AUTO', 'WEBP', 'AVIF']}
-              alt="Headshot"
+              alt="Portrait of Best Nyah"
             />
           </div>
         </StyledPic>

@@ -3,41 +3,52 @@ import styled from 'styled-components';
 import { srConfig, email } from '@config';
 import sr from '@utils/sr';
 import { usePrefersReducedMotion } from '@hooks';
+import { IconMail } from '@components/icons';
 
 const StyledContactSection = styled.section`
   max-width: 600px;
-  margin: 0 auto 100px;
+  margin: 0 auto;
+  padding-top: 130px;
   text-align: center;
 
-  @media (max-width: 768px) {
-    margin: 0 auto 50px;
+  @media (max-width: 640px) {
+    padding-top: 96px;
   }
 
   .overline {
-    display: block;
-    margin-bottom: 20px;
-    color: var(--green);
+    margin: 0 0 14px;
+    color: var(--accent);
     font-family: var(--font-mono);
-    font-size: var(--fz-md);
-    font-weight: 400;
-
-    &:before {
-      bottom: 0;
-      font-size: var(--fz-sm);
-    }
-
-    &:after {
-      display: none;
-    }
+    font-size: 12.5px;
   }
 
   .title {
-    font-size: clamp(40px, 5vw, 60px);
+    margin: 0;
+    font-size: 46px;
+    line-height: 1.05;
+    letter-spacing: -0.03em;
+
+    @media (max-width: 640px) {
+      font-size: clamp(34px, 10vw, 44px);
+    }
+  }
+
+  .text {
+    margin: 18px 0 34px;
+    color: var(--muted);
+
+    @media (max-width: 640px) {
+      font-size: 15px;
+    }
   }
 
   .email-link {
     ${({ theme }) => theme.mixins.bigButton};
-    margin-top: 50px;
+
+    svg {
+      width: 18px;
+      height: 18px;
+    }
   }
 `;
 
@@ -55,17 +66,18 @@ const Contact = () => {
 
   return (
     <StyledContactSection id="contact" ref={revealContainer}>
-      <h2 className="numbered-heading overline">What’s Next?</h2>
+      <p className="overline">What’s next?</p>
 
-      <h2 className="title">Get In Touch</h2>
+      <h2 className="title">Get in touch</h2>
 
-      <p>
-        I’m always just an email away! Reach out for questions, opportunities, or just to chat. I’d
-        love to hear from you 🥂.
+      <p className="text">
+        I’m open to remote Data Engineering roles. If you’re hiring, have a question, or want to
+        talk about a data project, my inbox is open.
       </p>
 
       <a className="email-link" href={`mailto:${email}`}>
-        Email me
+        <IconMail />
+        Say hello
       </a>
     </StyledContactSection>
   );

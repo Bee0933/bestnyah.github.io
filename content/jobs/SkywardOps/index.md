@@ -7,8 +7,8 @@ range: 'May 2025 – Present'
 url: ''
 ---
 
-- Designed and deployed Apache Iceberg table infrastructure using AWS Glue Catalog and Terraform, enabling ACID transactions and schema evolution across multi-petabyte datasets with zero-copy cloning capabilities for analytics workloads.
-- Designed hybrid pipelines that paired deterministic logic with LLM-based extraction for ambiguous inputs, using code validation to correct, reject, or route model output where accuracy was critical.
-- Architected near real-time data pipelines using AWS Glue streaming ETL jobs integrated with SQS, SNS, and Lambda for event-driven processing, achieving sub-minute data freshness for business-critical dashboards.
-- Built data quality validation, schema drift detection, and metadata-driven orchestration with automated cross-checks against source files, catching correctness errors before they moved downstream.
-- Ensured pipeline reliability by monitoring Jenkins, managing vulnerabilities, and setting up alerts to reduce downtime and meet SLAs.
+- Delivered sub-minute data freshness for business-critical dashboards with event-driven streaming pipelines on AWS Glue streaming ETL, SQS, SNS, and Lambda.
+- Built Apache Iceberg tables on AWS Glue Catalog with Terraform, adding ACID transactions and schema evolution to multi-petabyte datasets.
+- Caught correctness errors before they moved downstream with data quality validation, schema drift detection, and automated cross-checks against source files.
+- Combined deterministic rules with LLM-based extraction for ambiguous inputs, using code validation to correct, reject, or reroute model output where accuracy was critical.
+- Reduced downtime and kept pipelines within SLA by monitoring Jenkins, setting up alerts, and fixing vulnerabilities.

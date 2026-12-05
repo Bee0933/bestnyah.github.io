@@ -1,249 +1,231 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useRef } from 'react';
 import { Link } from 'gatsby';
 import PropTypes from 'prop-types';
-import { CSSTransition, TransitionGroup } from 'react-transition-group';
-import styled, { css } from 'styled-components';
+import styled from 'styled-components';
 import { navLinks } from '@config';
-import { loaderDelay } from '@utils';
-import { useScrollDirection, usePrefersReducedMotion } from '@hooks';
-import { Menu } from '@components';
+import { KEY_CODES } from '@utils';
+import { useOnClickOutside } from '@hooks';
 import { IconLogo } from '@components/icons';
 
 const StyledHeader = styled.header`
-  ${({ theme }) => theme.mixins.flexBetween};
-  position: fixed;
+  position: sticky;
   top: 0;
-  z-index: 11;
-  padding: 0px 50px;
+  z-index: 20;
   width: 100%;
-  height: var(--nav-height);
-  background-color: rgba(10, 25, 47, 0.85);
-  filter: none !important;
-  pointer-events: auto !important;
-  user-select: auto !important;
-  backdrop-filter: blur(10px);
-  transition: var(--transition);
-
-  @media (max-width: 1080px) {
-    padding: 0 40px;
-  }
-  @media (max-width: 768px) {
-    padding: 0 25px;
-  }
-
-  @media (prefers-reduced-motion: no-preference) {
-    ${props =>
-    props.scrollDirection === 'up' &&
-      !props.scrolledToTop &&
-      css`
-        height: var(--nav-scroll-height);
-        transform: translateY(0px);
-        background-color: rgba(10, 25, 47, 0.85);
-        box-shadow: 0 10px 30px -10px var(--navy-shadow);
-      `};
-
-    ${props =>
-    props.scrollDirection === 'down' &&
-      !props.scrolledToTop &&
-      css`
-        height: var(--nav-scroll-height);
-        transform: translateY(calc(var(--nav-scroll-height) * -1));
-        box-shadow: 0 10px 30px -10px var(--navy-shadow);
-      `};
-  }
+  background-color: rgba(243, 241, 234, 0.85);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--line);
 `;
 
-const StyledNav = styled.nav`
-  ${({ theme }) => theme.mixins.flexBetween};
-  position: relative;
-  width: 100%;
-  color: var(--lightest-slate);
-  font-family: var(--font-mono);
-  counter-reset: item 0;
-  z-index: 12;
-
-  .logo {
-    ${({ theme }) => theme.mixins.flexCenter};
-
-    a {
-      color: var(--green);
-      width: 42px;
-      height: 42px;
-
-      &:hover,
-      &:focus {
-        svg {
-          fill: var(--green-tint);
-        }
-      }
-
-      svg {
-        fill: none;
-        transition: var(--transition);
-        user-select: none;
-      }
-    }
-  }
-`;
-
-const StyledLinks = styled.div`
+const StyledNav = styled.div`
   display: flex;
   align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  max-width: 1100px;
+  min-height: var(--nav-height);
+  margin: 0 auto;
+  padding: 0 32px;
 
-  @media (max-width: 768px) {
-    display: none;
+  @media (max-width: 820px) {
+    min-height: 60px;
+  }
+  @media (max-width: 640px) {
+    padding: 0 20px;
   }
 
-  ol {
-    ${({ theme }) => theme.mixins.flexBetween};
-    padding: 0;
-    margin: 0;
-    list-style: none;
+  .logo {
+    display: flex;
+    align-items: center;
+    gap: 11px;
+    color: var(--ink);
+    font-family: var(--font-display);
+    font-size: 16.5px;
+    font-weight: 700;
+    letter-spacing: -0.01em;
+    white-space: nowrap;
 
-    li {
-      margin: 0 5px;
-      position: relative;
-      counter-increment: item 1;
-      font-size: var(--fz-xs);
-
-      a {
-        padding: 10px;
-
-        &:before {
-          content: '0' counter(item) '.';
-          margin-right: 5px;
-          color: var(--green);
-          font-size: var(--fz-xxs);
-          text-align: right;
-        }
-      }
+    svg {
+      width: 30px;
+      height: 30px;
+      flex: 0 0 auto;
     }
+
+    &:hover,
+    &:focus {
+      color: var(--ink);
+    }
+  }
+`;
+
+const StyledMenuButton = styled.button`
+  display: none;
+  flex: 0 0 auto;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  width: 40px;
+  height: 40px;
+  padding: 0;
+  border: 1px solid var(--line-strong);
+  border-radius: 10px;
+  background: var(--surface);
+
+  @media (max-width: 820px) {
+    display: inline-flex;
+  }
+
+  span {
+    display: block;
+    width: 16px;
+    height: 1.6px;
+    background: var(--ink);
+    transition: transform 0.2s;
+  }
+
+  &[aria-expanded='true'] {
+    span:first-child {
+      transform: translateY(3.3px) rotate(45deg);
+    }
+    span:last-child {
+      transform: translateY(-3.3px) rotate(-45deg);
+    }
+  }
+`;
+
+const StyledLinks = styled.nav`
+  display: flex;
+  align-items: center;
+  gap: 26px;
+  font-size: var(--fz-sm);
+  color: var(--muted);
+
+  a:hover,
+  a:focus {
+    color: var(--accent);
   }
 
   .resume-button {
-    ${({ theme }) => theme.mixins.smallButton};
-    margin-left: 15px;
+    ${({ theme }) => theme.mixins.bigButton};
+    height: 36px;
+    padding: 0 15px;
     font-size: var(--fz-xs);
+
+    &:hover,
+    &:focus {
+      color: var(--btn-ink);
+    }
+  }
+
+  @media (max-width: 820px) {
+    display: ${({ menuOpen }) => (menuOpen ? 'flex' : 'none')};
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0;
+    padding: 4px 32px 22px;
+    background: var(--bg);
+    border-bottom: 1px solid var(--line);
+    box-shadow: 0 22px 30px -24px rgba(0, 0, 0, 0.25);
+
+    a {
+      padding: 13px 0;
+      font-size: var(--fz-md);
+      border-bottom: 1px solid var(--line);
+    }
+
+    .resume-button {
+      margin-top: 18px;
+      height: 44px;
+      padding: 0 20px;
+      font-size: var(--fz-sm);
+    }
+  }
+
+  @media (max-width: 640px) {
+    padding: 4px 20px 22px;
   }
 `;
 
 const Nav = ({ isHome }) => {
-  const [isMounted, setIsMounted] = useState(!isHome);
-  const scrollDirection = useScrollDirection('down');
-  const [scrolledToTop, setScrolledToTop] = useState(true);
-  const prefersReducedMotion = usePrefersReducedMotion();
+  const [menuOpen, setMenuOpen] = useState(false);
+  const headerRef = useRef(null);
 
-  const handleScroll = () => {
-    setScrolledToTop(window.pageYOffset < 50);
-  };
+  useOnClickOutside(headerRef, () => setMenuOpen(false));
 
   useEffect(() => {
-    if (prefersReducedMotion) {
-      return;
-    }
-
-    const timeout = setTimeout(() => {
-      setIsMounted(true);
-    }, 100);
-
-    window.addEventListener('scroll', handleScroll);
-
+    const onKeyDown = e => {
+      if (e.key === KEY_CODES.ESCAPE || e.key === KEY_CODES.ESCAPE_IE11) {
+        setMenuOpen(false);
+      }
+    };
+    const onResize = () => {
+      if (window.innerWidth > 820) {
+        setMenuOpen(false);
+      }
+    };
+    document.addEventListener('keydown', onKeyDown);
+    window.addEventListener('resize', onResize);
     return () => {
-      clearTimeout(timeout);
-      window.removeEventListener('scroll', handleScroll);
+      document.removeEventListener('keydown', onKeyDown);
+      window.removeEventListener('resize', onResize);
     };
   }, []);
 
-  const timeout = isHome ? loaderDelay : 0;
-  const fadeClass = isHome ? 'fade' : '';
-  const fadeDownClass = isHome ? 'fadedown' : '';
+  const closeMenu = () => setMenuOpen(false);
 
-  const Logo = (
-    <div className="logo" tabIndex="-1">
-      {isHome ? (
-        <a href="/" aria-label="home">
-          <IconLogo />
-        </a>
-      ) : (
-        <Link to="/" aria-label="home">
-          <IconLogo />
-        </Link>
-      )}
-    </div>
-  );
-
-  const ResumeLink = (
-    <a className="resume-button" href="/resume.pdf" target="_blank" rel="noopener noreferrer">
-      Resume
-    </a>
+  const logoInner = (
+    <>
+      <IconLogo />
+      Best Nyah
+    </>
   );
 
   return (
-    <StyledHeader scrollDirection={scrollDirection} scrolledToTop={scrolledToTop}>
+    <StyledHeader ref={headerRef}>
       <StyledNav>
-        {prefersReducedMotion ? (
-          <>
-            {Logo}
-
-            <StyledLinks>
-              <ol>
-                {navLinks &&
-                  navLinks.map(({ url, name }, i) => (
-                    <li key={i}>
-                      <Link to={url}>{name}</Link>
-                    </li>
-                  ))}
-              </ol>
-              <div>{ResumeLink}</div>
-            </StyledLinks>
-
-            <Menu />
-          </>
+        {isHome ? (
+          <a className="logo" href="/" aria-label="Best Nyah, home">
+            {logoInner}
+          </a>
         ) : (
-          <>
-            <TransitionGroup component={null}>
-              {isMounted && (
-                <CSSTransition classNames={fadeClass} timeout={timeout}>
-                  <>{Logo}</>
-                </CSSTransition>
-              )}
-            </TransitionGroup>
-
-            <StyledLinks>
-              <ol>
-                <TransitionGroup component={null}>
-                  {isMounted &&
-                    navLinks &&
-                    navLinks.map(({ url, name }, i) => (
-                      <CSSTransition key={i} classNames={fadeDownClass} timeout={timeout}>
-                        <li key={i} style={{ transitionDelay: `${isHome ? i * 100 : 0}ms` }}>
-                          <Link to={url}>{name}</Link>
-                        </li>
-                      </CSSTransition>
-                    ))}
-                </TransitionGroup>
-              </ol>
-
-              <TransitionGroup component={null}>
-                {isMounted && (
-                  <CSSTransition classNames={fadeDownClass} timeout={timeout}>
-                    <div style={{ transitionDelay: `${isHome ? navLinks.length * 100 : 0}ms` }}>
-                      {ResumeLink}
-                    </div>
-                  </CSSTransition>
-                )}
-              </TransitionGroup>
-            </StyledLinks>
-
-            <TransitionGroup component={null}>
-              {isMounted && (
-                <CSSTransition classNames={fadeClass} timeout={timeout}>
-                  <Menu />
-                </CSSTransition>
-              )}
-            </TransitionGroup>
-          </>
+          <Link className="logo" to="/" aria-label="Best Nyah, home">
+            {logoInner}
+          </Link>
         )}
+
+        <StyledMenuButton
+          aria-label={menuOpen ? 'Close menu' : 'Open menu'}
+          aria-expanded={menuOpen}
+          aria-controls="site-nav"
+          onClick={() => setMenuOpen(!menuOpen)}
+        >
+          <span />
+          <span />
+        </StyledMenuButton>
+
+        <StyledLinks id="site-nav" menuOpen={menuOpen} aria-label="Main">
+          {navLinks &&
+            navLinks.map(({ url, name }, i) => (
+              <Link key={i} to={url} onClick={closeMenu}>
+                {name}
+              </Link>
+            ))}
+          <a
+            className="resume-button"
+            href="/resume.pdf"
+            target="_blank"
+            rel="noopener noreferrer"
+            onClick={closeMenu}
+          >
+            Resume
+          </a>
+        </StyledLinks>
       </StyledNav>
     </StyledHeader>
   );

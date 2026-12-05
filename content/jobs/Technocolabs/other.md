@@ -7,7 +7,5 @@ range: 'Feb 2022 – Mar 2022'
 url: 'https://technocolabs.com/'
 ---
 
-- Delivered expert technical guidance to machine learning and data science interns, led cross-team collaboration on
-  software solutions, and managed distributed teams, achieving high success rates and reducing deployment errors.
-- Developed a data pipeline to collect and preprocess music data, leveraging spectral analysis and unsupervised
-  learning to enhance dataset quality, reduce dimensionality, and improve feature extraction
+- Mentored distributed teams of machine learning and data science interns and led cross-team work on software solutions, reducing deployment errors.
+- Developed a music data pipeline that used spectral analysis and unsupervised learning to improve dataset quality, reduce dimensionality, and strengthen feature extraction.

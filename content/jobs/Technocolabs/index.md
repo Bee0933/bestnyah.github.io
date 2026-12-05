@@ -7,7 +7,6 @@ range: 'Nov 2021 – Feb 2022'
 url: 'https://technocolabs.com/'
 ---
 
-- Built a data pipeline with Python and APIs to collect and preprocess audio data from a music platform.
-- Applied spectral analysis to enhance dataset quality and size by 70%.
-- Used unsupervised learning to detect repeated patterns, reducing dimensionality while keeping key features.
-- Collaborated on developing and evaluating ML models, including a neural network, for optimal performance.
+- Increased audio dataset quality and size by 70% with a Python and API pipeline that collected and preprocessed music platform data using spectral analysis.
+- Detected repeated patterns with unsupervised learning, reducing dimensionality while keeping key features.
+- Built and evaluated machine learning models, including a neural network.

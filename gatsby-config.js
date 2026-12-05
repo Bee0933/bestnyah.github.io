@@ -5,8 +5,8 @@ module.exports = {
   siteMetadata: {
     title: 'Best Nyah',
     description:
-      'Best Nyah is a versatile Data and Software Engineer with 5+ years of experience in AI, cloud technologies, and data pipelines, skilled in uncovering insights, building resilient systems, and optimizing performance through smart automation and monitoring.',
-    siteUrl: 'https://github.com/Bee0933/bestnyah.github.io', // No trailing slash allowed!
+      'Best Nyah is a Data Engineer with 5 years of experience building production data platforms on AWS and GCP: batch and streaming ETL, Apache Iceberg lakehouse storage, and reliable, monitored pipelines.',
+    siteUrl: 'https://nyah.netlify.app', // No trailing slash allowed!
     image: '/og.png', // Path to your image you placed in the 'static' folder
     twitterUsername: '@Bee_Nyah_',
   },
@@ -21,10 +21,10 @@ module.exports = {
     {
       resolve: `gatsby-plugin-manifest`,
       options: {
-        name: 'BestNyah',
-        short_name: 'BrittanyChiang',
+        name: 'Best Nyah',
+        short_name: 'Best Nyah',
         start_url: '/',
-        background_color: config.colors.darkNavy,
+        background_color: config.colors.navy,
         theme_color: config.colors.navy,
         display: 'minimal-ui',
         icon: 'src/images/logo.png',

@@ -7,12 +7,8 @@ range: 'Jan 2022 – Present'
 url: 'https://www.upwork.com/'
 ---
 
-- Delivered custom Python scripts to automate data extraction, processing, and delivery for 15+ clients, enabling
-  businesses to meet critical deadlines and improve data-driven decision-making capabilities.
-- Resolved data pipeline bottlenecks by re-architecting data flows utilizing Apache Kafka and Apache Spark,
-  expediting data delivery to customers by 40% and enhancing user satisfaction scores.
-- Optimized SQL queries to enhance data extraction and processing speeds, boosting system performance.
-- Developed and optimized Data Pipelines with tools like Airbite, Airflow and DBT for ETL processes, ensuring
-  scalable, automated data workflows.
-- Created insightful data visualizations in Grafana & Google looker to support data-driven decision-making,
-  monitoring key metrics and system performance.
+- Sped up data delivery to clients by 40% by re-architecting bottlenecked pipelines on Apache Kafka and Apache Spark.
+- Automated data extraction, processing, and delivery for 15+ clients with custom Python scripts, helping them meet critical deadlines.
+- Shipped ELT pipelines with Airbyte, Apache Airflow, and dbt, giving clients automated, scalable data workflows.
+- Optimized SQL queries to speed up data extraction and processing in client systems.
+- Built Grafana and Looker dashboards that track key business metrics and system performance.

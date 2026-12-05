@@ -21,13 +21,13 @@ const GlobalStyle = createGlobalStyle`
   }
 
   ::selection {
-    background-color: var(--lightest-navy);
-    color: var(--lightest-slate);
+    background-color: var(--soft);
+    color: var(--ink);
   }
 
   /* Provide basic, default focus styles.*/
   :focus {
-    outline: 2px dashed var(--green);
+    outline: 2px solid var(--accent);
     outline-offset: 3px;
   }
 
@@ -40,30 +40,25 @@ const GlobalStyle = createGlobalStyle`
     outline-offset: 0px;
   }
 
-  /*
-    Optionally: If :focus-visible is supported on this
-    platform, provide enhanced focus styles for keyboard
-    focus.
-  */
   :focus-visible {
-    outline: 2px dashed var(--green);
+    outline: 2px solid var(--accent);
     outline-offset: 3px;
   }
 
   /* Scrollbar Styles */
   html {
     scrollbar-width: thin;
-    scrollbar-color: var(--dark-slate) var(--navy);
+    scrollbar-color: var(--line-strong) var(--bg);
   }
   body::-webkit-scrollbar {
     width: 12px;
   }
   body::-webkit-scrollbar-track {
-    background: var(--navy);
+    background: var(--bg);
   }
   body::-webkit-scrollbar-thumb {
-    background-color: var(--dark-slate);
-    border: 3px solid var(--navy);
+    background-color: var(--line-strong);
+    border: 3px solid var(--bg);
     border-radius: 10px;
   }
 
@@ -74,33 +69,14 @@ const GlobalStyle = createGlobalStyle`
     overflow-x: hidden;
     -moz-osx-font-smoothing: grayscale;
     -webkit-font-smoothing: antialiased;
-    background-color: var(--navy);
-    color: var(--slate);
+    background-color: var(--bg);
+    color: var(--muted);
     font-family: var(--font-sans);
-    font-size: var(--fz-xl);
-    line-height: 1.3;
-
-    @media (max-width: 480px) {
-      font-size: var(--fz-lg);
-    }
+    font-size: var(--fz-md);
+    line-height: 1.65;
 
     &.hidden {
       overflow: hidden;
-    }
-
-    &.blur {
-      overflow: hidden;
-
-      header {
-        background-color: transparent;
-      }
-
-      #content > * {
-        filter: blur(5px) brightness(0.7);
-        transition: var(--transition);
-        pointer-events: none;
-        user-select: none;
-      }
     }
   }
 
@@ -114,46 +90,30 @@ const GlobalStyle = createGlobalStyle`
   main {
     margin: 0 auto;
     width: 100%;
-    max-width: 1600px;
+    max-width: 1100px;
     min-height: 100vh;
-    padding: 200px 150px;
+    padding: 90px 32px 0;
 
-    @media (max-width: 1080px) {
-      padding: 200px 100px;
-    }
-    @media (max-width: 768px) {
-      padding: 150px 50px;
-    }
-    @media (max-width: 480px) {
-      padding: 125px 25px;
+    @media (max-width: 640px) {
+      padding: 60px 20px 0;
     }
 
     &.fillHeight {
-      padding: 0 150px;
+      padding: 0 32px;
 
-      @media (max-width: 1080px) {
-        padding: 0 100px;
-      }
-      @media (max-width: 768px) {
-        padding: 0 50px;
-      }
-      @media (max-width: 480px) {
-        padding: 0 25px;
+      @media (max-width: 640px) {
+        padding: 0 20px;
       }
     }
   }
 
   section {
     margin: 0 auto;
-    padding: 100px 0;
-    max-width: 1000px;
+    padding: 110px 0 0;
+    scroll-margin-top: 76px;
 
-    @media (max-width: 768px) {
-      padding: 80px 0;
-    }
-
-    @media (max-width: 480px) {
-      padding: 60px 0;
+    @media (max-width: 640px) {
+      padding: 80px 0 0;
     }
   }
 
@@ -164,65 +124,59 @@ const GlobalStyle = createGlobalStyle`
   h5,
   h6 {
     margin: 0 0 10px 0;
-    font-weight: 600;
-    color: var(--lightest-slate);
-    line-height: 1.1;
+    font-family: var(--font-display);
+    font-weight: 700;
+    color: var(--ink);
+    letter-spacing: -0.02em;
+    line-height: 1.15;
   }
 
   .big-heading {
     margin: 0;
-    font-size: clamp(40px, 8vw, 80px);
+    font-family: var(--font-display);
+    font-weight: 700;
+    letter-spacing: -0.03em;
+    line-height: 1.05;
+    font-size: clamp(40px, 8vw, 60px);
   }
 
   .medium-heading {
     margin: 0;
-    font-size: clamp(40px, 8vw, 60px);
+    font-size: clamp(32px, 7vw, 46px);
   }
 
+  /* Section heading with a thin line after it */
   .numbered-heading {
     display: flex;
     align-items: center;
+    gap: 14px;
     position: relative;
-    margin: 10px 0 40px;
+    margin: 0 0 40px;
     width: 100%;
-    font-size: clamp(26px, 5vw, var(--fz-heading));
+    font-family: var(--font-display);
+    font-size: var(--fz-heading);
+    font-weight: 700;
+    letter-spacing: -0.03em;
     white-space: nowrap;
-
-    &:before {
-      position: relative;
-      bottom: 4px;
-      counter-increment: section;
-      content: '0' counter(section) '.';
-      margin-right: 10px;
-      color: var(--green);
-      font-family: var(--font-mono);
-      font-size: clamp(var(--fz-md), 3vw, var(--fz-xl));
-      font-weight: 400;
-
-      @media (max-width: 480px) {
-        margin-bottom: -3px;
-        margin-right: 5px;
-      }
-    }
 
     &:after {
       content: '';
       display: block;
-      position: relative;
-      top: -5px;
-      width: 300px;
+      flex: 0 1 280px;
       height: 1px;
-      margin-left: 20px;
-      background-color: var(--lightest-navy);
+      margin-left: 10px;
+      background-color: var(--line-strong);
+    }
 
-      @media (max-width: 1080px) {
-        width: 200px;
-      }
-      @media (max-width: 768px) {
-        width: 100%;
-      }
-      @media (max-width: 600px) {
-        margin-left: 10px;
+    @media (max-width: 820px) {
+      white-space: normal;
+    }
+    @media (max-width: 640px) {
+      font-size: 24px;
+      margin-bottom: 26px;
+
+      &:after {
+        display: none;
       }
     }
   }
@@ -261,7 +215,7 @@ const GlobalStyle = createGlobalStyle`
 
     &:hover,
     &:focus {
-      color: var(--green);
+      color: var(--accent);
     }
 
     &.inline-link {
@@ -303,50 +257,34 @@ const GlobalStyle = createGlobalStyle`
     }
 
     & > code {
-      background-color: var(--light-navy);
-      color: var(--white);
+      background-color: var(--soft);
+      color: var(--ink);
       font-size: var(--fz-sm);
-      border-radius: var(--border-radius);
-      padding: 0.3em 0.5em;
+      border-radius: 6px;
+      padding: 0.2em 0.45em;
     }
   }
 
   ul {
     &.fancy-list {
-      padding: 0;
-      margin: 0;
-      list-style: none;
-      font-size: var(--fz-lg);
-      li {
-        position: relative;
-        padding-left: 30px;
-        margin-bottom: 10px;
-        &:before {
-          content: '▹';
-          position: absolute;
-          left: 0;
-          color: var(--green);
-        }
-      }
+      ${({ theme }) => theme.mixins.fancyList};
     }
   }
 
   blockquote {
-    border-left-color: var(--green);
-    border-left-style: solid;
-    border-left-width: 1px;
+    border-left: 2px solid var(--accent);
     margin-left: 0px;
     margin-right: 0px;
     padding-left: 1.5rem;
 
     p {
       font-style: italic;
-      font-size: 24px;
+      font-size: 20px;
     }
   }
 
   hr {
-    background-color: var(--lightest-navy);
+    background-color: var(--line);
     height: 1px;
     border-width: 0px;
     border-style: initial;
@@ -356,12 +294,12 @@ const GlobalStyle = createGlobalStyle`
   }
 
   code {
-    font-family: var(--font-mono);
-    font-size: var(--fz-md);
+    font-family: var(--font-code);
+    font-size: var(--fz-sm);
   }
 
   .skip-to-content {
-    ${({ theme }) => theme.mixins.button};
+    ${({ theme }) => theme.mixins.bigButton};
     position: absolute;
     top: auto;
     left: -999px;
@@ -372,38 +310,30 @@ const GlobalStyle = createGlobalStyle`
 
     &:focus,
     &:active {
-      background-color: var(--green);
-      color: var(--navy);
-      top: 0;
-      left: 0;
+      top: 8px;
+      left: 8px;
       width: auto;
-      height: auto;
+      height: 44px;
       overflow: auto;
       z-index: 99;
     }
   }
 
-  #logo {
-    color: var(--green);
-  }
-
   .overline {
-    color: var(--green);
+    color: var(--accent);
     font-family: var(--font-mono);
-    font-size: var(--fz-md);
+    font-size: var(--fz-xs);
     font-weight: 400;
   }
 
   .subtitle {
-    color: var(--green);
+    color: var(--accent);
     margin: 0 0 20px 0;
-    font-size: var(--fz-md);
+    font-size: var(--fz-sm);
     font-family: var(--font-mono);
     font-weight: 400;
     line-height: 1.5;
-    @media (max-width: 1080px) {
-      font-size: var(--fz-sm);
-    }
+
     @media (max-width: 768px) {
       font-size: var(--fz-xs);
     }
@@ -418,7 +348,7 @@ const GlobalStyle = createGlobalStyle`
     display: flex;
     align-items: center;
     margin-bottom: 50px;
-    color: var(--green);
+    color: var(--accent);
 
     .arrow {
       display: block;
@@ -429,8 +359,8 @@ const GlobalStyle = createGlobalStyle`
     a {
       ${({ theme }) => theme.mixins.inlineLink};
       font-family: var(--font-mono);
-      font-size: var(--fz-sm);
-      font-weight: 600;
+      font-size: var(--fz-xs);
+      font-weight: 500;
       line-height: 1.5;
       text-transform: uppercase;
       letter-spacing: 0.1em;
@@ -439,6 +369,48 @@ const GlobalStyle = createGlobalStyle`
 
   .gatsby-image-outer-wrapper {
     height: 100%;
+  }
+
+  /* Image covered by a soft green wash; hovering shows the real image. */
+  .tint {
+    position: relative;
+    overflow: hidden;
+    background: var(--surface);
+
+    img {
+      transition: filter 0.35s, transform 0.35s;
+      filter: grayscale(1) contrast(1.02);
+    }
+
+    &:after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: var(--tint);
+      mix-blend-mode: multiply;
+      transition: opacity 0.35s;
+      pointer-events: none;
+    }
+
+    &:hover,
+    &:focus-within {
+      img {
+        filter: none;
+      }
+      &:after {
+        opacity: 0;
+      }
+    }
+
+    /* Phones have no hover, so show the real image there */
+    @media (hover: none) {
+      img {
+        filter: none;
+      }
+      &:after {
+        opacity: 0;
+      }
+    }
   }
 
   ${TransitionStyles};
