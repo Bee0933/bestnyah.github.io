@@ -135,7 +135,7 @@ const StyledTabPanel = styled.div`
   }
 `;
 
-// Short tab names: "Technocolabs Softwares" -> "Technocolabs · Intern", "Upwork (Freelance)" -> "Upwork"
+// Short tab names: "Technocolabs Softwares" -> "Technocolabs · Intern"
 const tabLabel = (company, title, companies) => {
   let label = company.replace(' Softwares', '').replace(' (Freelance)', '');
   if (companies.filter(c => c === company).length > 1) {

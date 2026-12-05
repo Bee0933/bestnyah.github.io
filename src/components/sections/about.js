@@ -168,9 +168,8 @@ const About = () => {
 
             <p>
               Before that, at Sabino LLC, I reduced processing time by 60% across 15+ sources, held
-              99.8% uptime, and cut data incident resolution time by 75%. I have also delivered data
-              work for 15+ freelance clients and built extraction pipelines across 50+ sources at
-              Newswise.
+              99.8% uptime, and cut data incident resolution time by 75%. At Newswise, I built
+              extraction pipelines across 50+ sources.
             </p>
 
             <p>
