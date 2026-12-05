@@ -199,7 +199,7 @@ const StyledLightbox = styled.div`
     width: auto;
     max-width: 100%;
     max-height: 100%;
-    border-radius: 10px;
+    border-radius: 0;
     background: #fff;
   }
 

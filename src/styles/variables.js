@@ -49,9 +49,9 @@ const variables = css`
     --fz-heading: 26px;
 
     --btn-r: 14px;
-    --card-r: 20px;
-    --img-r: 22px;
-    --border-radius: 14px;
+    --card-r: 0; /* panels and cards: square corners */
+    --img-r: 0; /* image frames: square corners */
+    --border-radius: 0;
     --nav-height: 66px;
     --nav-scroll-height: 66px;
 
