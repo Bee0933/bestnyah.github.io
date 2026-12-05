@@ -1,6 +1,6 @@
 name: Deploy to Cloudflare Pages
 
-# Pushes to master go live at https://nyah-dev.pages.dev.
+# Pushes to master go live at https://bestnyah.dev (and https://nyah-dev.pages.dev).
 # Pushes to any other branch get a preview at https://<branch>.nyah-dev.pages.dev.
 on:
   push:

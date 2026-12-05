@@ -1,0 +1,8 @@
+# The site now lives at https://bestnyah.dev (Cloudflare Pages).
+# Netlify still builds this repo, so this sends every old nyah.netlify.app link
+# to the same page on the new address. Cloudflare Pages ignores this file.
+[[redirects]]
+  from = "/*"
+  to = "https://bestnyah.dev/:splat"
+  status = 301
+  force = true
