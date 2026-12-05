@@ -28,10 +28,12 @@ const StyledTabList = styled.div`
     flex: 1 1 100%;
     flex-direction: row;
     overflow-x: auto;
+    overflow-y: hidden; /* slide sideways only, no up-and-down wobble */
+    overscroll-behavior-x: contain;
     margin: 0 -20px;
     padding: 0 20px;
     border-left: 0;
-    border-bottom: 1.5px solid var(--line-strong);
+    box-shadow: inset 0 -1.5px 0 var(--line-strong); /* bottom line drawn inside, so nothing pokes out */
     scrollbar-width: none;
 
     &::-webkit-scrollbar {
@@ -61,7 +63,7 @@ const StyledTabButton = styled.button`
   }
 
   @media (max-width: 640px) {
-    margin: 0 0 -1.5px;
+    margin: 0;
     padding: 10px 14px;
     border-left: 0;
     border-bottom: 1.5px solid ${({ isActive }) => (isActive ? 'var(--accent)' : 'transparent')};

@@ -1,5 +1,6 @@
 export { default as IconAppStore } from './appstore';
 export { default as IconArrow } from './arrow';
+export { default as IconArrowUpRight } from './arrow-up-right';
 export { default as IconBookmark } from './bookmark';
 export { default as IconCodepen } from './codepen';
 export { default as IconDoc } from './doc';

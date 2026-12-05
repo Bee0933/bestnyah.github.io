@@ -3,7 +3,7 @@ import { CSSTransition, TransitionGroup } from 'react-transition-group';
 import styled from 'styled-components';
 import { medium } from '@config';
 import { usePrefersReducedMotion } from '@hooks';
-import { IconDoc, IconMedium } from '@components/icons';
+import { IconArrowUpRight, IconMedium } from '@components/icons';
 
 const StyledHeroSection = styled.section`
   display: flex;
@@ -175,8 +175,8 @@ const Hero = () => {
   const five = (
     <div className="cta">
       <a className="resume-link" href="/resume.pdf" target="_blank" rel="noopener noreferrer">
-        <IconDoc />
         View my resume
+        <IconArrowUpRight />
       </a>
       <a className="blog-link" href={medium} target="_blank" rel="noopener noreferrer">
         <IconMedium />
