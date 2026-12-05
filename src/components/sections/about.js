@@ -57,11 +57,8 @@ const StyledText = styled.div`
     b {
       display: block;
       margin-bottom: 3px;
+      ${({ theme }) => theme.mixins.label};
       color: var(--ink);
-      font-family: var(--font-mono);
-      font-size: 12px;
-      font-weight: 500;
-      letter-spacing: 0.02em;
     }
 
     span {

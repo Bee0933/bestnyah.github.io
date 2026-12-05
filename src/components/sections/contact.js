@@ -17,19 +17,21 @@ const StyledContactSection = styled.section`
 
   .overline {
     margin: 0 0 14px;
+    ${({ theme }) => theme.mixins.label};
     color: var(--accent);
-    font-family: var(--font-mono);
-    font-size: 12.5px;
   }
 
   .title {
     margin: 0;
-    font-size: 46px;
-    line-height: 1.05;
-    letter-spacing: -0.03em;
+    font-family: var(--font-display);
+    font-size: 72px;
+    font-weight: 400;
+    line-height: 1;
+    letter-spacing: 0.005em;
+    text-transform: uppercase;
 
     @media (max-width: 640px) {
-      font-size: clamp(34px, 10vw, 44px);
+      font-size: clamp(48px, 15vw, 64px);
     }
   }
 

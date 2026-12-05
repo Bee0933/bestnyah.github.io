@@ -40,9 +40,9 @@ const StyledNav = styled.div`
     align-items: center;
     gap: 11px;
     color: var(--ink);
-    font-family: var(--font-display);
-    font-size: 16.5px;
-    font-weight: 700;
+    font-family: var(--font-sans);
+    font-size: 16px;
+    font-weight: 600;
     letter-spacing: -0.01em;
     white-space: nowrap;
 

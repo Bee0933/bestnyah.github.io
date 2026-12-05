@@ -155,6 +155,15 @@ const mixins = {
     }
   `,
 
+  // Small uppercase label (overlines, skill group names)
+  label: css`
+    font-family: var(--font-sans);
+    font-size: 11.5px;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+  `,
+
   resetList: css`
     list-style: none;
     padding: 0;

@@ -124,25 +124,32 @@ const GlobalStyle = createGlobalStyle`
   h5,
   h6 {
     margin: 0 0 10px 0;
-    font-family: var(--font-display);
-    font-weight: 700;
+    font-family: var(--font-sans);
+    font-weight: 600;
     color: var(--ink);
-    letter-spacing: -0.02em;
-    line-height: 1.15;
+    letter-spacing: -0.015em;
+    line-height: 1.2;
+  }
+
+  /* Anton headings: tall, condensed, always uppercase */
+  .big-heading,
+  .medium-heading,
+  .numbered-heading {
+    font-family: var(--font-display);
+    font-weight: 400;
+    text-transform: uppercase;
+    letter-spacing: 0.005em;
+    line-height: 1;
   }
 
   .big-heading {
     margin: 0;
-    font-family: var(--font-display);
-    font-weight: 700;
-    letter-spacing: -0.03em;
-    line-height: 1.05;
-    font-size: clamp(40px, 8vw, 60px);
+    font-size: clamp(48px, 10vw, 76px);
   }
 
   .medium-heading {
     margin: 0;
-    font-size: clamp(32px, 7vw, 46px);
+    font-size: clamp(36px, 8vw, 54px);
   }
 
   /* Section heading with a thin line after it */
@@ -153,10 +160,7 @@ const GlobalStyle = createGlobalStyle`
     position: relative;
     margin: 0 0 40px;
     width: 100%;
-    font-family: var(--font-display);
-    font-size: var(--fz-heading);
-    font-weight: 700;
-    letter-spacing: -0.03em;
+    font-size: 36px;
     white-space: nowrap;
 
     &:after {
@@ -172,7 +176,7 @@ const GlobalStyle = createGlobalStyle`
       white-space: normal;
     }
     @media (max-width: 640px) {
-      font-size: 24px;
+      font-size: 30px;
       margin-bottom: 26px;
 
       &:after {
@@ -320,23 +324,15 @@ const GlobalStyle = createGlobalStyle`
   }
 
   .overline {
+    ${({ theme }) => theme.mixins.label};
     color: var(--accent);
-    font-family: var(--font-mono);
-    font-size: var(--fz-xs);
-    font-weight: 400;
   }
 
   .subtitle {
+    ${({ theme }) => theme.mixins.label};
     color: var(--accent);
     margin: 0 0 20px 0;
-    font-size: var(--fz-sm);
-    font-family: var(--font-mono);
-    font-weight: 400;
     line-height: 1.5;
-
-    @media (max-width: 768px) {
-      font-size: var(--fz-xs);
-    }
 
     a {
       ${({ theme }) => theme.mixins.inlineLink};
@@ -358,12 +354,12 @@ const GlobalStyle = createGlobalStyle`
 
     a {
       ${({ theme }) => theme.mixins.inlineLink};
-      font-family: var(--font-mono);
+      font-family: var(--font-sans);
       font-size: var(--fz-xs);
-      font-weight: 500;
+      font-weight: 600;
       line-height: 1.5;
       text-transform: uppercase;
-      letter-spacing: 0.1em;
+      letter-spacing: 0.08em;
     }
   }
 

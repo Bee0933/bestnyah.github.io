@@ -14,14 +14,17 @@ const StyledProjectsSection = styled.section`
   }
 
   h2 {
-    margin: 0 0 8px;
+    margin: 0 0 10px;
     text-align: center;
-    font-size: 24px;
-    line-height: 1.2;
-    letter-spacing: -0.03em;
+    font-family: var(--font-display);
+    font-size: 32px;
+    font-weight: 400;
+    line-height: 1;
+    letter-spacing: 0.005em;
+    text-transform: uppercase;
 
     @media (max-width: 640px) {
-      font-size: 22px;
+      font-size: 28px;
     }
   }
 
@@ -159,7 +162,7 @@ const StyledProject = styled.li`
     list-style: none;
     color: var(--muted);
     font-family: var(--font-mono);
-    font-size: 11px;
+    font-size: 11.5px;
   }
 `;
 

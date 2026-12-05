@@ -34,10 +34,10 @@ const variables = css`
     --pink: #b4471c;
     --blue: #2563eb;
 
-    --font-display: 'Plus Jakarta Sans', 'Manrope', -apple-system, system-ui, sans-serif;
-    --font-sans: 'Manrope', -apple-system, system-ui, sans-serif;
-    --font-mono: 'JetBrains Mono', 'SF Mono', 'Fira Code', monospace;
-    --font-code: 'JetBrains Mono', 'SF Mono', 'Fira Code', monospace;
+    --font-display: 'Anton', 'Impact', 'Arial Narrow', sans-serif; /* big uppercase headings */
+    --font-sans: 'Geist', -apple-system, system-ui, sans-serif;
+    --font-mono: 'Geist', -apple-system, system-ui, sans-serif; /* small labels */
+    --font-code: ui-monospace, 'SF Mono', Menlo, Consolas, monospace; /* real code only */
 
     --fz-xxs: 12px;
     --fz-xs: 13px;

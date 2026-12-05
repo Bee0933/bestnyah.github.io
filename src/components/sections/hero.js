@@ -23,38 +23,42 @@ const StyledHeroSection = styled.section`
   }
 
   .hi {
+    ${({ theme }) => theme.mixins.label};
     margin: 0 0 18px;
     color: var(--accent);
-    font-family: var(--font-mono);
-    font-size: var(--fz-sm);
-    font-weight: 500;
+    font-size: 12.5px;
 
     @media (max-width: 640px) {
       margin-bottom: 12px;
     }
   }
 
+  .name,
+  .tag {
+    font-family: var(--font-display);
+    font-weight: 400;
+    text-transform: uppercase;
+    letter-spacing: 0.005em;
+    line-height: 1;
+  }
+
   .name {
     margin: 0;
-    font-size: 60px;
-    line-height: 1.05;
-    letter-spacing: -0.03em;
+    font-size: 84px;
 
     @media (max-width: 640px) {
-      font-size: clamp(40px, 12.5vw, 56px);
+      font-size: clamp(56px, 17vw, 76px);
     }
   }
 
   .tag {
-    margin: 8px 0 0;
+    margin: 10px 0 0;
     color: var(--muted-2);
-    font-size: 42px;
-    line-height: 1.1;
-    letter-spacing: -0.03em;
+    font-size: 46px;
 
     @media (max-width: 640px) {
-      margin-top: 6px;
-      font-size: clamp(25px, 7.4vw, 36px);
+      margin-top: 8px;
+      font-size: clamp(30px, 9.4vw, 42px);
     }
   }
 
@@ -125,10 +129,10 @@ const StyledHeroSection = styled.section`
       display: block;
       color: var(--ink);
       font-family: var(--font-display);
-      font-size: 26px;
-      font-weight: 700;
-      line-height: 1.4;
-      letter-spacing: -0.02em;
+      font-size: 32px;
+      font-weight: 400;
+      line-height: 1.2;
+      letter-spacing: 0.01em;
     }
 
     span {

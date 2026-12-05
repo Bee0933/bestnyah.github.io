@@ -78,9 +78,8 @@ const StyledProject = styled.li`
 
   .project-overline {
     margin: 0;
+    ${({ theme }) => theme.mixins.label};
     color: var(--accent);
-    font-family: var(--font-mono);
-    font-size: 12.5px;
   }
 
   .project-title {
@@ -156,9 +155,9 @@ const StyledProject = styled.li`
     border: 1px solid var(--accent);
     border-radius: var(--btn-r);
     color: var(--accent);
-    font-family: var(--font-mono);
+    font-family: var(--font-sans);
     font-size: var(--fz-xs);
-    font-weight: 500;
+    font-weight: 600;
 
     svg {
       width: 16px;
