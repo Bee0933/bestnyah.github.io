@@ -1,5 +1,6 @@
 import React from 'react';
 
+// Résumé icon: a page with a person on it (CV / profile document).
 const IconDoc = () => (
   <svg
     xmlns="http://www.w3.org/2000/svg"
@@ -10,11 +11,12 @@ const IconDoc = () => (
     strokeWidth="1.8"
     strokeLinecap="round"
     strokeLinejoin="round"
-    className="feather feather-file-text"
+    className="feather feather-file-user"
   >
-    <path d="M14 2.5H6.5a2 2 0 0 0-2 2v15a2 2 0 0 0 2 2h11a2 2 0 0 0 2-2V8z" />
-    <path d="M14 2.5V8h5.5" />
-    <path d="M8.5 13h7M8.5 17h5" />
+    <path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z" />
+    <path d="M14 2v4a2 2 0 0 0 2 2h4" />
+    <circle cx="12" cy="12.5" r="2.8" />
+    <path d="M7 19.5a5 5 0 0 1 10 0" />
   </svg>
 );
 

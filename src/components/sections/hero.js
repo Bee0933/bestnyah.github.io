@@ -164,8 +164,8 @@ const Hero = () => {
   const four = (
     <p className="intro">
       Data Engineer with 5 years of experience building production data platforms on AWS and GCP,
-      from batch and streaming ETL to Apache Iceberg lakehouse storage. Based in Lagos, Nigeria,
-      working remotely.
+      from batch and streaming ETL to Apache Iceberg lakehouse storage. Based in Nigeria, working
+      remotely.
     </p>
   );
   const five = (

@@ -80,7 +80,7 @@ const Footer = () => {
     <StyledFooter>
       <div className="inner">
         <div className="credit">
-          <span>© {new Date().getFullYear()} Best Nyah · Lagos, NG</span>
+          <span>© {new Date().getFullYear()} Best Nyah · Nigeria</span>
           <span>
             Based on the original design by <a href="https://brittanychiang.com">Brittany Chiang</a>{' '}
             (<a href="https://github.com/bchiang7/v4">v4</a>), redesigned by Best Nyah

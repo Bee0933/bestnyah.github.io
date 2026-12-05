@@ -156,7 +156,7 @@ const About = () => {
         <StyledText>
           <div>
             <p>
-              I’m a Data Engineer based in Lagos, Nigeria, working remotely with teams in the US and
+              I’m a Data Engineer based in Nigeria, working remotely with teams in the US and
               worldwide. I build production data platforms on AWS and GCP: batch and streaming ETL,
               lakehouse storage on Apache Iceberg, and the data quality checks and monitoring that
               keep pipelines reliable.
