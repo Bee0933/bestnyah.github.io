@@ -137,11 +137,17 @@ const StyledTabPanel = styled.div`
   }
 `;
 
-// Short tab names: "Technocolabs Softwares" -> "Technocolabs · Intern"
+// Short tab names: "Technocolabs Softwares" -> "Technocolabs · Intern" / "· Engineer" / "· Lead"
 const tabLabel = (company, title, companies) => {
   let label = company.replace(' Softwares', '').replace(' (Freelance)', '');
   if (companies.filter(c => c === company).length > 1) {
-    label += /intern/i.test(title) ? ' · Intern' : ' · Mentor';
+    if (/intern/i.test(title)) {
+      label += ' · Intern';
+    } else if (/lead/i.test(title)) {
+      label += ' · Lead';
+    } else {
+      label += ' · Engineer';
+    }
   }
   return label;
 };

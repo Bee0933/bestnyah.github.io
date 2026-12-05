@@ -1,12 +1,12 @@
 ---
 date: '2021-01-01'
-title: 'Machine Learning Engineer Intern'
+title: 'Machine Learning Developer Intern'
 company: 'Technocolabs Softwares'
 location: 'Remote, India'
 range: 'Nov 2021 – Feb 2022'
 url: 'https://technocolabs.com/'
 ---
 
-- Increased audio dataset quality and size by 70% with a Python and API pipeline that collected and preprocessed music platform data using spectral analysis.
-- Detected repeated patterns with unsupervised learning, reducing dimensionality while keeping key features.
-- Built and evaluated machine learning models, including a neural network.
+- Built a Python pipeline that pulled audio from a music platform's API and processed it with Librosa, growing the dataset and improving its quality by 70%.
+- Used spectral analysis and unsupervised learning to find repeated patterns and cut the number of features while keeping the important ones.
+- Built and tested prediction models on the audio features, including a neural network.
