@@ -1,0 +1,44 @@
+name: Deploy to Cloudflare Pages
+
+# Pushes to master go live at https://nyah-dev.pages.dev.
+# Pushes to any other branch get a preview at https://<branch>.nyah-dev.pages.dev.
+on:
+  push:
+  workflow_dispatch:
+
+concurrency:
+  group: cloudflare-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      deployments: write
+    env:
+      PROJECT_NAME: nyah-dev
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
+          cache: yarn
+
+      - name: Install dependencies
+        run: yarn install --frozen-lockfile
+
+      - name: Build site
+        run: yarn build
+
+      # The Pages project already exists (created once by hand), so this only uploads.
+      - name: Deploy to Cloudflare Pages
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          BRANCH: ${{ github.ref_name }}
+        run: >-
+          npx --yes wrangler@4 pages deploy public
+          --project-name="$PROJECT_NAME"
+          --branch="$BRANCH"

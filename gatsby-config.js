@@ -6,7 +6,7 @@ module.exports = {
     title: 'Best Nyah',
     description:
       'Best Nyah is a Data Engineer with 5 years of experience building production data platforms on AWS and GCP: batch and streaming ETL, Apache Iceberg lakehouse storage, and reliable, monitored pipelines.',
-    siteUrl: 'https://nyah.netlify.app', // No trailing slash allowed!
+    siteUrl: 'https://nyah-dev.pages.dev', // No trailing slash allowed!
     image: '/og.png', // Path to your image you placed in the 'static' folder
     twitterUsername: '@Bee_Nyah_',
   },

@@ -104,6 +104,13 @@ const StyledProject = styled.li`
         display: block;
         width: 18px;
         height: 18px;
+
+        /* Invisible larger hit area so the icon is easy to tap on phones */
+        &:after {
+          content: '';
+          position: absolute;
+          inset: -11px -5px;
+        }
       }
     }
   }
