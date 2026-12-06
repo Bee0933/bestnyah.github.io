@@ -21,7 +21,8 @@
     "serve": "gatsby serve",
     "clean": "gatsby clean",
     "prepare": "husky install",
-    "lint-staged": "lint-staged"
+    "lint-staged": "lint-staged",
+    "test:analytics": "node --test analytics/*.test.mjs"
   },
   "lint-staged": {
     "*.{js,css,json,md}": [
